@@ -134,7 +134,7 @@ write.custom.dataset = function(filename='temp.hdf5', # hd5 filename
   Ncol = length(filters)
   
   #since the LIR bits are repeated for all filters, we only need the first occurrence of each (so the 2 + Ncol*(20:29) bit)
-  SED = SED[,c(1, 1:(20*Ncol), 2 + Ncol*(20:29))]
+  SED = as.data.frame(SED)[, c(1, 1 + 1:(20*Ncol), 2 + Ncol*(20:29))]
   
   colnames = c(
       'id_galaxy_sky',
