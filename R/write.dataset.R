@@ -7,7 +7,7 @@ write.group.safe = function(filename='temp.hdf5', group='group'){
 
   splitgroup=strsplit(group,'/')[[1]]
 
-  for(i in 1:length(splitgroup)){
+  for(i in seq_along(splitgroup)){
     current=paste(splitgroup[1:i],collapse='/')
     if(!file.h5$exists(current)){
       file.h5$create_group(current)
@@ -134,7 +134,7 @@ write.custom.dataset = function(filename='temp.hdf5', # hd5 filename
   Ncol = length(filters)
   
   #since the LIR bits are repeated for all filters, we only need the first occurrence of each (so the 2 + Ncol*(20:29) bit)
-  SED = SED[,c(1, 1:(20*Ncol), 2 + Ncol*(20:29))]
+  SED = as.data.frame(SED)[, c(1, 1 + 1:(20*Ncol), 2 + Ncol*(20:29))]
   
   colnames = c(
       'id_galaxy_sky',
@@ -176,7 +176,7 @@ write.custom.dataset = function(filename='temp.hdf5', # hd5 filename
 write.SED = function(SED, filters, outdir, filename, verbose=FALSE)
 {
   # Automatically determine format from file extension
-  if (endsWith(filename, '.hdf5') | endsWith(filename, '.h5')) {
+  if (endsWith(filename, '.hdf5') || endsWith(filename, '.h5')) {
     format = 'hdf5'
   }
   else if (endsWith(filename, '.csv')) {
