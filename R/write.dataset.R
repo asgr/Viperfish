@@ -83,7 +83,7 @@ write.custom.dataset = function(filename='temp.hdf5', # hd5 filename
   }
 
   file.h5[['filters']]=filters
-  file.h5[['id_galaxy_sky']]=SED[,1]
+  file.h5[['id_galaxy_sky']]=SED[[1]]
   file.h5$close_all(close_self = TRUE)
 
   Ncol=length(filters)

@@ -421,7 +421,7 @@ genSting = function(file_sting=NULL, path_shark='.', path_out='.', h='get', core
     print("will sort ids")
     outSED = unique(outSED, by=1)
     #outSED = as.data.frame(outSED)
-    outSED = outSED[match(Sting_id_galaxy_sky, outSED[,1]),]
+    outSED = outSED[match(Sting_id_galaxy_sky, outSED[[1]]),]
   
     if (write_final_file){
       write.SED(outSED, filters, path_out, final_file_output)
